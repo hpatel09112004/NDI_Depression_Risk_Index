@@ -1,0 +1,135 @@
+{
+  "VERSION": "v1.6",
+  "TAG": "v1.6",
+  "BASE": "main at v1.5-final (release v1.5-final untouched; the submitted paper cites it)",
+  "PLAN": "NDI v1.6 reanalysis plan, 18 December 2026; every rule fixed here before any v1.6 result",
+  "OUTPUT_FOLDER": "results_v1.6",
+  "NOTEBOOK": "NDI_v1_6.ipynb",
+  "NEW_CODE": "ndi_v1_6.py (executed into the notebook, cell V16-1)",
+  "UNCHANGED": "folds (T0 = min(10, max(5, n // 3)), fold size 1), embargo g = 6, purge, RF settings, seeds, fixed weights (0.2, 0.3, 0.5), burn-in rule, eligibility (except R6c), BH rule, BCa bootstrap with 10,000 resamples, 3 reporting decimals; ndi_pipeline.py not edited",
+  "FILES": "named as in results_v1.4 (and the Task 3, anomaly and Stage 0 folders) with the same columns; new quantities in new files (prefixes c1-c4, r3-r6) or as extra columns after the v1.4 columns; unrounded CSVs, rounding only in *_formatted files",
+  "TAG_COMMIT_ON_FILES": "provenance.json, and manifest_v1_6.csv: every file with its SHA-256 and the tag commit",
+  "R1_DONOR_NORM": {
+    "comments": "L3, AK3",
+    "blocking": true,
+    "rule": "focal participant p, feature j, calendar date t (date column of days_df): sigma_qj(t) = SD of donor q's recorded values of feature j on dates <= t (NaN skipped, ddof 1, at least 3 values, otherwise undefined); p never in its own pool; DEPRESJON not involved; nu_j(t) = median of the defined sigma_qj(t); eta_j(t) = median |sigma_qj(t) - nu_j(t)| + 1e-8; fewer than 3 donors defined -> F_j = 0 on that row, logged",
+    "rows": "each row d uses the norm of its own date t(d), in fold_features (rows up to the test day) and in causal_channels (self-derived target)",
+    "unchanged_in_F": "focal sigma_j(d) = expanding SD of the imputed series up to d (min 3); c = 1; one-sided tanh(max(0, -delta)); sleep duration two-sided",
+    "without_p12": "p12 removed from the cohort and from every donor pool",
+    "implementation": "calendar_norm() -> nu, eta of shape (n, J) aligned to the focal rows; compute_F_v3_calendar(X, feat_names, nu, eta) applies the existing formula row by row",
+    "rerun": "main tables 4 arms x 4 targets (absolute rho, paired comparisons with BCa CIs, Wilcoxon P, BH q, TOST +/-0.10); persistence references and V3 vs persistence; anomaly correlation (continuous targets, all four reported as in v1.4); learnability diagnostic (Stage 0, 0-diagnostic, 0b); target-swap shift; without p12 (main tables, target-swap shift, V3 vs persistence)",
+    "sanity": "raw-RF, personalised z-score and V-signed do not use the norm: on the raw-feature, mood and stress targets only V3 may move (checked against v1.4, r1_sanity_only_v3_moves.csv)"
+  },
+  "CHECKS": {
+    "C1": "compute_F_v3_calendar with nu, eta = the whole-series values on every row reproduces ndi.compute_F_v3 for all 16 participants, max |diff| < 1e-12",
+    "C2": "for every focal row the latest donor date entering nu and eta is <= the row's date; perturbation: every donor value after t* = 2020-01-15 replaced by random noise, F on all focal dates <= t* unchanged",
+    "C3": "rows and features with fewer than 3 donors (F_j = 0), per participant; the first date with a norm for every feature",
+    "C4": "with the whole-series switch, the v1.4 per-participant rho of all four arms on the self-derived and raw-feature targets reproduced exactly",
+    "cut_date": "2020-01-15",
+    "gate": "the full run starts only when results_v1.6/GO_FULL_RUN exists (after C1-C4 have been reviewed)"
+  },
+  "R2_LEAKS": {
+    "comments": "AK3, AK7",
+    "L5": "whole-series donor norm (the v1.4 norm)",
+    "definitions": {
+      "L0": "embargo off (g=0) and no purge; literature-known reference leak",
+      "L1": "whole-series normalisation: T/I/F, V-signed and imputation from the full series (v1 feature path)",
+      "L2": "self-predictive proxy: target index at the most recent day, no model",
+      "L3": "in-sample weight selection: no pathway into RF-on-[T,I,F] (lambda never enters features) -- inert",
+      "L4": "target index built with tuned lambda* instead of fixed (0.2,0.3,0.5)",
+      "L5": "whole-series donor volatility norm (v1.4): donor days after the test date enter F"
+    },
+    "standalone": "clean + one leak, L0-L5, from the common clean baseline; inflation with a BCa CI from the per-participant paired difference against clean",
+    "chain_start": [
+      "L0",
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "chain_order": [
+      "L2",
+      "L4",
+      "L3",
+      "L5",
+      "L1",
+      "L0"
+    ],
+    "chain_reporting": "each step: leak removed, V3 mean rho with BCa CI, step change with BCa CI from the per-participant difference between consecutive states",
+    "per_participant": "V3 rho for every state saved (task2_states_per_participant.csv)",
+    "target": "self-derived; arms V3 and raw-RF (as v1.4 Task 2); L3 has no pathway into V3"
+  },
+  "R3_GAP": {
+    "comments": "AK4, AQ8",
+    "gap": "per arm x target, participants with both values: rho(arm) - rho(persistence); mean, BCa 95% CI, Wilcoxon P (16 gaps)",
+    "change": "per participant and arm: gap_self - gap_raw, gap_self - gap_mood, gap_self - gap_stress; mean, BCa CI, Wilcoxon, BH q within this family of 12",
+    "primary_q": "the 16 primary comparisons with BH q in two families: within target (as now) and all 16"
+  },
+  "R4_NESTED": {
+    "comments": "AK1",
+    "models": "ridge alpha 1.0, inputs standardised on the training rows (as _zscore_ridge): M0 on [z(s)], M1 on [z(s), T(s), I(s), F(s)]; z(s) = today's value of the target quantity (today's NDIc, today's raw composite, today's mood or stress; days without today's report dropped)",
+    "report": "per participant rho for M0 and M1 (anomaly rho for the continuous targets, a = the fold's training mean of the rows the ridge used); M1 - M0: mean, BCa CI, Wilcoxon",
+    "coefficients": "per participant: mean over folds of M1's standardised coefficients for T, I, F and the share of folds where each is positive; one summary row per target",
+    "folds": "same folds, embargo and purge as the main runs"
+  },
+  "R5_CONV3": {
+    "comments": "AQ4",
+    "features": "fold-local, truncated at the test day: (a) z-bar(d) = mean_j |x_j(d) - m_j| / a_j; (b) missing fraction mu(d) only; (c) mean_j of [SD of x_j over days d-6..d] / [SD of x_j over the training rows]",
+    "interpretation_c": "rolling SD needs >= 3 values in the window, else 0 (as sigma_j(d) for d < 3); training SD with ddof 1, + 1e-8",
+    "compare": "Conv3 vs V3 and vs raw-RF on all four targets: absolute rho, delta rho with BCa CI, Wilcoxon; its own BH family (the 8 Conv3 comparisons)"
+  },
+  "R6_SENSITIVITY": {
+    "comments": "AK6, AQ3, AQ2, AK3",
+    "norm": "calendar",
+    "a": "sign-reversed F: one-sided F_j = tanh(max(0, +delta_j)); sleep duration two-sided; V3's features, the index and the self-derived target rebuilt",
+    "b": "flat-line rule: phi_alt(d) counts flat-lined features only on days with >= 3 of the 10 flat at once, otherwise 0; I, index and target rebuilt; descriptives: share of participant-days with phi > 0 under each rule, share of flat days per feature, share of flat days whose value is 0",
+    "c": "eligibility for mood and stress: >= 10 scored test days and >= 2 distinct target values; table per participant; mood and stress comparisons only",
+    "d": "c = 2 and c = 3 (c enters V3's F, V-signed's F and the self-derived target)",
+    "each": "4 arms x 4 targets unless stated, per-participant files, summary of V3 vs raw-RF and V3 vs persistence"
+  },
+  "R7_TASK4": {
+    "rerun": false,
+    "deviation_note": "run machine: Google Colab, 16 sessions with 2 logical cores each (read from the replicate files)",
+    "release": "Task 4 results go into the v1.6 release (results_v1.6/task4), not into v1.5-final"
+  },
+  "RELEASE": "results_v1.6.zip, NDI_v1_6.ipynb, config_v1_6.json (as tagged); handin_check_v1_6.txt with C1-C4, the tag commit on every file, package versions, the files produced and run times; a one-page note",
+  "CODE_HASHES": {
+    "ndi_v1_6": {
+      "file": "a3b27ae9b5c7590403b47b486ac286e3db5c2cbea5fe265f742f406edf49f400",
+      "functions": {
+        "use_settings": "70cad3d1fdd17f8b815963b9fb6f91768979fe08b0b0535499a6179494557de0",
+        "_is_v14": "2d67379d5563b99efc0bc0610548467343b05e4df34d19ac99c89fbc634bf2fb",
+        "calendar_norm": "981de0507d237842ecc4dfe12cd8c7d17b34decca96b639406630763a8d654b0",
+        "compute_F_v3_calendar": "bc42782fc8a896cb28c4fa958bb754fd9a121f2097984f71b558c41b0ae53074",
+        "flat_flags": "f7af9a2883f8f8c50c6b480a8060fceabce798504b42c8ec33c1d6a1ef68a431",
+        "quality_signal": "0b94f11b4fda8cd336f878e5aff6402ba3b978b4fe3f270a5e676ccd518e4f61",
+        "prepare": "b1bca6f13844956a739a6df347454413ea056121e598ba37781fce2878eacefa",
+        "fold_features": "c669a7b9ff7eb8a4db824386c758a9fb67deb393f1562e8f4011388479060bca",
+        "causal_channels": "71a5dd403abcdc5b9ed4d01ca3dbba7f790b9ca88a19e967d7e606155fe19339",
+        "conv3_features": "ee66f8fadedc2d20cdde76571438ad7f6c35423c3a544037bfd47abbd403ff36",
+        "today_value": "5e4de8039a9834613e48f1ba2f38c1606a10ea9c50484ca67ae5d651870996e9",
+        "run_arms_v16": "428f279873523a6b0f6bdc856032d86f0129f5011050e54c58b5d323569f3f35",
+        "run_saved": "f0422b0a8186e77f63f0dcbe937873ed31a248caeff4af41d76e53f1865a37d4",
+        "sp_": "cbaddeaa777dcc30b10b2dacdec497de371c608e4db6b9a078c095da50d5b610",
+        "rho_table": "caf49c002925ecc225a1b282baa2fac3ebfca818b339bbf67606af7634363634",
+        "persistence_table": "f2cbef7c7dc35664e4a0ef052e2294ca2b7315d7ed97d4a2a40cc39d544bc166",
+        "eligibility_log": "c022979a8ab9c3a904feff972b1db970bcd78d5901da049ba9c5cec002665951",
+        "task1_tables": "28ee54e4d76dc1b12af346b9b4f27e946636840d16ab9403a6ac8e94a5951f4f",
+        "abs_rho_table": "49a30e785c1f1728e1a02e175e4fd8ff23a87d0613442bd089513e773c8ec1e5",
+        "format_task1_t2": "6417e774b2393996d7e232c709421d228319b70670e9a4cd6c8f9de2a74ff1ca",
+        "swap_shift": "74ebe330dcf26ef5b339cc25863c9dcc29218d487b6644a0dbbcc5d7fbf4f0c3",
+        "format_swap": "22cfa986b864093066416a8ef9a13a92d2539f6ca3eb651c2281d2764a77e4ae",
+        "mean_ci": "ac12d0e2a15826b01ca70ba317879ace15845fc0d12cf3ebfaee67cdc762c51d",
+        "one_sample": "3cfc8bf177f0f1b9189e53611832cb56b109cb0f816f228dff2907e3a3bf5495",
+        "fmt_one_sample": "d660041666ad2b710b67a94b3128054fd5faa727fdcd84c1127e9fb363661135",
+        "sha256_file": "11afbf0de2f9b816666e073f4b906b26027c05dcb31c0b82a4d4e424f6fc04ba",
+        "write": "5fda97b5db17b9fc341924bfbef1acbaae3e0d927884008df64d43b5391d4020",
+        "update_manifest": "6056e1a838b0aebb360ec89e67aaba2b73f2b881f0586cf51c0deaa780a6fd21",
+        "section": "71327e7751ed3761558cf38b5e164af626da97138cad28707e7a19d15bf7743b"
+      }
+    },
+    "ndi_pipeline_sha256": "95dd2714a1e6203cb42ef6c8ced80a5a4885ee7c341ba4cbaa5d265bbc0194b9"
+  },
+  "REPORTING_DECIMALS": 3
+}
