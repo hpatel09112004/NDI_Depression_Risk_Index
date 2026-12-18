@@ -348,6 +348,12 @@ def run_arms_v16(participants, target="self", arms=None, alignment=None, whole_s
 RUN_TIMES = {}
 
 
+def read_exact(path, **kw):
+    """Read a CSV so that every float is exactly the value that was written. pandas' default float parser can be
+    off by one unit in the last place (about 1e-17), which breaks exact comparisons with archived files."""
+    return pd.read_csv(path, float_precision="round_trip", **kw)
+
+
 def run_saved(name, settings, participants=None, **kw):
     """results_v1.6/perday/<name>.csv (+ _foldlog.csv, .json). Loaded if it exists with the same specification;
     otherwise the settings are switched, the run is made and saved (a disconnect loses at most one run)."""
@@ -360,8 +366,8 @@ def run_saved(name, settings, participants=None, **kw):
         assert {k: v for k, v in old.items() if k != "seconds"} == spec, \
             f"{name}: the saved run has a different specification -- delete results_v1.6/perday/{name}.* and run again"
         print(f"  [{name}] loaded from Drive")
-        return (pd.read_csv(path, dtype={"pid": str, "date": str}),
-                pd.read_csv(path.replace(".csv", "_foldlog.csv"), dtype={"pid": str}))
+        return (read_exact(path, dtype={"pid": str, "date": str}),
+                read_exact(path.replace(".csv", "_foldlog.csv"), dtype={"pid": str}))
     use_settings(**settings)
     t0 = time.time()
     pdf, log = run_arms_v16(participants or pmdata_participants, label=name, **kw)
