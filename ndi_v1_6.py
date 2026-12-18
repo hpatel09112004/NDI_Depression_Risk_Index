@@ -1,4 +1,4 @@
-# ndi_v1_6.py -- new functions for the v1.6 reanalysis (reanalysis memo, 18 December 2026).
+# ndi_v1_6.py -- new functions for the v1.6 reanalysis (v1.6 reanalysis plan, 18 December 2026).
 # ndi_pipeline.py is NOT edited. This file is executed into NDI_v1_6.ipynb's namespace (cell V16-1) after the
 # unchanged v1.4 cells V12-1, V12-2, T3-1 and STATS, so it can use their functions. Three V12-2 functions are given
 # new versions here (prepare, fold_features, causal_channels); under the v1.4 settings each one hands over to the
@@ -10,7 +10,7 @@ if "_prepare_v14" not in globals():                     # keep the unchanged V12
     _prepare_v14, _fold_features_v14, _causal_channels_v14 = prepare, fold_features, causal_channels
 
 V14_SETTINGS = dict(norm="whole_series", c=1.0, f_direction="blunted", flat_rule="standard")
-CALENDAR = dict(norm="calendar", c=1.0, f_direction="blunted", flat_rule="standard")   # v1.6 primary (memo R1)
+CALENDAR = dict(norm="calendar", c=1.0, f_direction="blunted", flat_rule="standard")   # v1.6 primary (plan R1)
 SETTINGS = dict(V14_SETTINGS)
 NORM_INFO = {}                                          # pid -> calendar-norm coverage of the last prepare()
 
@@ -20,7 +20,7 @@ def use_settings(**kw):
     bad = set(kw) - set(V14_SETTINGS)
     assert not bad, f"unknown setting(s) {bad}"
     SETTINGS.clear(); SETTINGS.update({**V14_SETTINGS, **kw})
-    ndi.CONFIG["F_SCALE"] = float(SETTINGS["c"])         # V-signed's F reads it at call time (memo R6d)
+    ndi.CONFIG["F_SCALE"] = float(SETTINGS["c"])         # V-signed's F reads it at call time (plan R6d)
     for cache in (_PREP_CACHE, _CAUSAL_CACHE, _RUN_CACHE):
         cache.clear()
     NORM_INFO.clear()
@@ -32,7 +32,7 @@ def _is_v14():
 
 # ---------------------------------------------------------------------------------------------- R1: the norm
 def calendar_norm(participants, held_out_pid, feat_names, min_obs=3, min_donors=3):
-    """Memo R1. For every row d of the focal participant (date t(d)) and feature j:
+    """Plan R1. For every row d of the focal participant (date t(d)) and feature j:
     sigma_qj(t) = SD (ddof 1, NaN skipped) of donor q's recorded values on dates <= t, needs >= min_obs values;
     nu_j(t) = median over donors with sigma defined; eta_j(t) = median |sigma - nu| + 1e-8; undefined (NaN) when
     fewer than min_donors donors have sigma defined. Returns nu, eta of shape (n, J) and an info dict with, per row,
@@ -73,9 +73,9 @@ def calendar_norm(participants, held_out_pid, feat_names, min_obs=3, min_donors=
 
 
 def compute_F_v3_calendar(X, feat_names, nu, eta, c=1.0, direction="blunted", two_sided_features=None):
-    """Memo R1: the existing F formula (ndi_pipeline.compute_F_v3, f_mode 'population_vol') applied row by row with
+    """Plan R1: the existing F formula (ndi_pipeline.compute_F_v3, f_mode 'population_vol') applied row by row with
     row d's own norm nu[d], eta[d]. Focal sigma_j(d) = expanding SD of the series up to d (min 3 values, else 0).
-    direction 'blunted' = equation 8 (one-sided tanh(max(0, -delta))); 'elevated' = memo R6a (tanh(max(0, +delta)));
+    direction 'blunted' = equation 8 (one-sided tanh(max(0, -delta))); 'elevated' = plan R6a (tanh(max(0, +delta)));
     two-sided features (sleep duration) stay two-sided. A feature whose norm is undefined on that row gets F_j = 0."""
     two = ndi.TWO_SIDED_FEATURES if two_sided_features is None else two_sided_features
     n, d = X.shape
@@ -111,7 +111,7 @@ def flat_flags(df_raw, feat_names):
 
 
 def quality_signal(df_raw, feat_names, train_mask):
-    """I's inputs. 'standard': ndi.compute_quality_signal unchanged. 'cooccur' (memo R6b): flat-lined features count
+    """I's inputs. 'standard': ndi.compute_quality_signal unchanged. 'cooccur' (plan R6b): flat-lined features count
     only on days when at least 3 of the features are flat at once; otherwise phi = 0. Missingness is unchanged."""
     mi, ii = ndi.compute_quality_signal(df_raw, feat_names, train_mask)
     if SETTINGS["flat_rule"] == "standard":
@@ -140,7 +140,7 @@ def prepare(p, feat_names, has_labels, participants):
         pm, pmad, _ = _compute_population_volatility_norm(participants, p["pid"], feat_names, has_labels)
         nu, eta, info = np.tile(pm, (n, 1)), np.tile(pmad, (n, 1)), None
     else:
-        assert not has_labels, "DEPRESJON is not involved in the calendar norm (memo R1)"
+        assert not has_labels, "DEPRESJON is not involved in the calendar norm (plan R1)"
         nu, eta, info = calendar_norm(participants, p["pid"], feat_names)
         NORM_INFO[p["pid"]] = info
     full = np.ones(n, bool)
@@ -201,7 +201,7 @@ def causal_channels(pr, B):
 
 # ---------------------------------------------------------------------------------------------- R5: Conv3
 def conv3_features(pr, X, tr_idx, te_idx):
-    """Memo R5, fold-local and truncated at the test day (X = the fold's imputed matrix, rows 0..test day):
+    """Plan R5, fold-local and truncated at the test day (X = the fold's imputed matrix, rows 0..test day):
     (a) z-bar(d) = mean_j |x_j(d) - m_j| / a_j (training median and MAD; as inside T);
     (b) missing fraction mu(d) only (no flat-lines);
     (c) mean_j of [SD of x_j over days d-6..d] / [SD of x_j over the training rows]."""
@@ -251,7 +251,7 @@ def today_value(p, pr, target, B, idx):
 def run_arms_v16(participants, target="self", arms=None, alignment=None, whole_series_features=False, g=None,
                  purge=None, lam=None, burn_in=None, label=""):
     """V12-2 run_arms, same folds, embargo check, purge, finite-target rows, >= 5 training rows, same four arms;
-    plus Conv3 (memo R5) and the nested ridge models M0 / M1 (memo R4). One row per scored test day, and the
+    plus Conv3 (plan R5) and the nested ridge models M0 / M1 (plan R4). One row per scored test day, and the
     fold log of run_arms."""
     arms = list(arms or ARMS)
     g = G if g is None else g
@@ -540,7 +540,7 @@ def write(df, name, formatted=None):
 
 
 def update_manifest():
-    """Every file in results_v1.6 with its SHA-256 and the tag commit it was produced under (memo, ground rules)."""
+    """Every file in results_v1.6 with its SHA-256 and the tag commit it was produced under (plan, ground rules)."""
     path = os.path.join(RESULTS_V16_DIR, "manifest_v1_6.csv")
     old = pd.read_csv(path, dtype=str).set_index("file") if os.path.isfile(path) else pd.DataFrame()
     rows = []
