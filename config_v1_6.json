@@ -96,7 +96,7 @@
   "RELEASE": "results_v1.6.zip, NDI_v1_6.ipynb, config_v1_6.json (as tagged); handin_check_v1_6.txt with C1-C4, the tag commit on every file, package versions, the files produced and run times; a one-page note",
   "CODE_HASHES": {
     "ndi_v1_6": {
-      "file": "a3b27ae9b5c7590403b47b486ac286e3db5c2cbea5fe265f742f406edf49f400",
+      "file": "6614d6995312f92f43e60d88b072e2dc47ac4aed4ca65e5cdfa742716efc1c78",
       "functions": {
         "use_settings": "70cad3d1fdd17f8b815963b9fb6f91768979fe08b0b0535499a6179494557de0",
         "_is_v14": "2d67379d5563b99efc0bc0610548467343b05e4df34d19ac99c89fbc634bf2fb",
@@ -110,7 +110,8 @@
         "conv3_features": "ee66f8fadedc2d20cdde76571438ad7f6c35423c3a544037bfd47abbd403ff36",
         "today_value": "5e4de8039a9834613e48f1ba2f38c1606a10ea9c50484ca67ae5d651870996e9",
         "run_arms_v16": "428f279873523a6b0f6bdc856032d86f0129f5011050e54c58b5d323569f3f35",
-        "run_saved": "f0422b0a8186e77f63f0dcbe937873ed31a248caeff4af41d76e53f1865a37d4",
+        "read_exact": "c6e1819a496372be5e3ede481710a8487796ddabbc3e267b1a6265cdf0ee8c36",
+        "run_saved": "e885034be7fafe65326d97937e170f3b5ae86f14b5e6c34056ac5499cf5c1812",
         "sp_": "cbaddeaa777dcc30b10b2dacdec497de371c608e4db6b9a078c095da50d5b610",
         "rho_table": "caf49c002925ecc225a1b282baa2fac3ebfca818b339bbf67606af7634363634",
         "persistence_table": "f2cbef7c7dc35664e4a0ef052e2294ca2b7315d7ed97d4a2a40cc39d544bc166",
