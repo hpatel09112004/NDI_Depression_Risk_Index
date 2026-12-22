@@ -1,0 +1,7 @@
+Comparison,Target,Mean delta rho [95% CI],HL median [95% CI],Wins/n,P
+M1 minus M0 (rho),self-derived,"0.069 [-0.016, 0.169]","0.053 [-0.044, 0.159]",10/16,0.193
+M1 minus M0 (anomaly rho),self-derived,"0.052 [-0.144, 0.158]","0.106 [-0.053, 0.205]",12/16,0.144
+M1 minus M0 (rho),raw-feature,"0.087 [0.023, 0.143]","0.094 [0.025, 0.148]",12/16,0.021
+M1 minus M0 (anomaly rho),raw-feature,"0.011 [-0.078, 0.093]","0.008 [-0.081, 0.100]",8/16,0.900
+M1 minus M0 (rho),next-day mood,"0.020 [-0.058, 0.085]","0.023 [-0.044, 0.091]",9/14,0.542
+M1 minus M0 (rho),next-day stress,"0.070 [0.004, 0.169]","0.046 [-0.015, 0.152]",8/14,0.391

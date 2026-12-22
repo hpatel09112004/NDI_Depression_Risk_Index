@@ -1,0 +1,17 @@
+Comparison,Target,n,Mean delta rho [95% CI],P,q within target,q across all 16
+V3 vs raw-RF,self-derived,16,"0.252 [0.141, 0.372]",0.001,0.002,0.008
+V3 vs pers-Z,self-derived,16,"0.283 [0.163, 0.397]",0.001,0.002,0.008
+V-signed vs raw-RF,self-derived,16,"0.115 [-0.002, 0.255]",0.130,0.130,0.259
+V-signed vs pers-Z,self-derived,16,"0.146 [0.042, 0.261]",0.029,0.039,0.116
+V3 vs raw-RF,raw-feature,16,"0.067 [0.002, 0.114]",0.058,0.115,0.155
+V3 vs pers-Z,raw-feature,16,"0.133 [0.055, 0.208]",0.005,0.021,0.028
+V-signed vs raw-RF,raw-feature,16,"0.028 [-0.076, 0.142]",0.900,0.900,0.963
+V-signed vs pers-Z,raw-feature,16,"0.094 [-0.021, 0.219]",0.274,0.366,0.399
+V3 vs raw-RF,next-day mood,14,"-0.049 [-0.140, 0.037]",0.358,1.000,0.477
+V3 vs pers-Z,next-day mood,14,"-0.044 [-0.144, 0.041]",0.502,1.000,0.617
+V-signed vs raw-RF,next-day mood,14,"0.007 [-0.033, 0.052]",1.000,1.000,1.000
+V-signed vs pers-Z,next-day mood,14,"0.012 [-0.037, 0.069]",0.903,1.000,0.963
+V3 vs raw-RF,next-day stress,14,"0.073 [0.002, 0.140]",0.078,0.157,0.179
+V3 vs pers-Z,next-day stress,14,"0.070 [-0.007, 0.173]",0.153,0.204,0.272
+V-signed vs raw-RF,next-day stress,14,"0.065 [0.006, 0.131]",0.058,0.157,0.155
+V-signed vs pers-Z,next-day stress,14,"0.062 [-0.016, 0.152]",0.241,0.241,0.386

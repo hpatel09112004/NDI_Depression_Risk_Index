@@ -1,0 +1,18 @@
+RULES THIS NOTEBOOK INTERPRETED (where the v1.6 reanalysis plan left a choice)
+1. 'Every result file carries the tag commit': provenance.json and manifest_v1_6.csv (each file's SHA-256 and the tag commit); the CSV columns stay as in v1.4 so the two versions diff directly.
+2. Where the plan asks for quantities v1.4 did not report (CIs for standalone inflation and chain steps), the columns are added after the v1.4 columns; new analyses are in new files (c1-c4, r1_sanity, r3-r6).
+3. Target labels in the persistence, anomaly and Stage 0 files read 'self-derived (v1.6)' and 'raw-feature (v1.6)'; their 'archived' columns hold this version's main-run values.
+4. 'Everything without p12' = main tables, target-swap shift and V3 vs persistence without p12 (as v1.4); the anomaly and learnability files are not repeated without p12.
+5. Anomaly rho is reported for all four targets, as in v1.4's file; the paper uses the two continuous targets.
+6. R4: anomaly rho of M0 and M1 uses a = the mean of the target over the training rows the ridge used (Stage 0b).
+7. R5 (c): the 7-day rolling SD needs >= 3 values in the window, else 0 (as sigma_j(d) for d < 3); the training SD has ddof 1 (+1e-8). Conv3's own BH family = its 8 comparisons.
+8. R3: rho(arm) and rho(persistence) as in Table 1 and the persistence row; for mood and stress persistence uses the days with a report on both days, so the two rho rest on slightly different day sets (as in Table 1).
+9. R6: mood and stress eligibility held at the main run's (the index settings do not change scored days or values).
+10. C2: donor values after 2020-01-15 replaced by N(0, 1000) noise; checked on F over the focal whole series and on the self-derived target's F; the whole-series norm is run through the same test for information.
+11. The chain's L2 state uses the proxy under the other leaks' settings (embargo, weights, norm), as v1.4's run_state.
+12. The full run waits for results_v1.6/GO_FULL_RUN after C1-C4, so the checks can be reviewed first without editing the tagged notebook.
+13. Task 4: Task 4 copied to results_v1.6/task4; deviation note item 4: Google Colab, 16 sessions with 2 logical cores each. The note's item 4 was rebuilt from the replicate files; notes added by hand were dropped.
+POINTS TO CHECK IN THE OUTPUT
+- C3: 245 row-features had fewer than 3 donors (F_j = 0).
+- R6c: participants without a rho in an arm under the 2-distinct-value rule are listed in the notebook output.
+- Any FAIL line in handin_check_v1_6.txt.

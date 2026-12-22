@@ -1,0 +1,65 @@
+pid,matrix,rows,max_abs_diff,nan_pattern_equal
+p01,whole series,152,0.0,True
+p01,"fold, test day 16",17,0.0,True
+p01,"fold, test day 84",85,0.0,True
+p01,"fold, test day 151",152,0.0,True
+p02,whole series,152,0.0,True
+p02,"fold, test day 16",17,0.0,True
+p02,"fold, test day 84",85,0.0,True
+p02,"fold, test day 151",152,0.0,True
+p03,whole series,152,0.0,True
+p03,"fold, test day 16",17,0.0,True
+p03,"fold, test day 84",85,0.0,True
+p03,"fold, test day 151",152,0.0,True
+p04,whole series,152,0.0,True
+p04,"fold, test day 16",17,0.0,True
+p04,"fold, test day 84",85,0.0,True
+p04,"fold, test day 151",152,0.0,True
+p05,whole series,152,0.0,True
+p05,"fold, test day 16",17,0.0,True
+p05,"fold, test day 84",85,0.0,True
+p05,"fold, test day 151",152,0.0,True
+p06,whole series,152,0.0,True
+p06,"fold, test day 16",17,0.0,True
+p06,"fold, test day 84",85,0.0,True
+p06,"fold, test day 151",152,0.0,True
+p07,whole series,148,0.0,True
+p07,"fold, test day 16",17,0.0,True
+p07,"fold, test day 82",83,0.0,True
+p07,"fold, test day 147",148,0.0,True
+p08,whole series,143,0.0,True
+p08,"fold, test day 16",17,0.0,True
+p08,"fold, test day 79",80,0.0,True
+p08,"fold, test day 142",143,0.0,True
+p09,whole series,152,0.0,True
+p09,"fold, test day 16",17,0.0,True
+p09,"fold, test day 84",85,0.0,True
+p09,"fold, test day 151",152,0.0,True
+p10,whole series,148,0.0,True
+p10,"fold, test day 16",17,0.0,True
+p10,"fold, test day 82",83,0.0,True
+p10,"fold, test day 147",148,0.0,True
+p11,whole series,152,0.0,True
+p11,"fold, test day 16",17,0.0,True
+p11,"fold, test day 84",85,0.0,True
+p11,"fold, test day 151",152,0.0,True
+p12,whole series,152,0.0,True
+p12,"fold, test day 16",17,0.0,True
+p12,"fold, test day 84",85,0.0,True
+p12,"fold, test day 151",152,0.0,True
+p13,whole series,152,0.0,True
+p13,"fold, test day 16",17,0.0,True
+p13,"fold, test day 84",85,0.0,True
+p13,"fold, test day 151",152,0.0,True
+p14,whole series,141,0.0,True
+p14,"fold, test day 16",17,0.0,True
+p14,"fold, test day 78",79,0.0,True
+p14,"fold, test day 140",141,0.0,True
+p15,whole series,146,0.0,True
+p15,"fold, test day 16",17,0.0,True
+p15,"fold, test day 81",82,0.0,True
+p15,"fold, test day 145",146,0.0,True
+p16,whole series,152,0.0,True
+p16,"fold, test day 16",17,0.0,True
+p16,"fold, test day 84",85,0.0,True
+p16,"fold, test day 151",152,0.0,True

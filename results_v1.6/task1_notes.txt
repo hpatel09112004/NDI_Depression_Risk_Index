@@ -1,0 +1,2 @@
+FLOOR NOTE: on the raw-feature target, arm mean rho ranges -0.007-0.127.
+ARTIFACT NOTE: the 'artifact excluded' column is interpretable only for comparisons whose self-derived advantage is significant (q < 0.05). Significant under the calendar norm: V3 vs raw-RF, V3 vs pers-Z, V-signed vs pers-Z

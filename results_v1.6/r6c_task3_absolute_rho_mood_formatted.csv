@@ -1,0 +1,5 @@
+Arm,Target,n,Mean rho [95% CI],P vs 0
+V-signed,"next-day mood, >= 2 distinct values",16,"0.048 [0.012, 0.090]",0.058
+V3,"next-day mood, >= 2 distinct values",16,"-0.010 [-0.077, 0.065]",0.632
+Raw-feature RF,"next-day mood, >= 2 distinct values",16,"0.040 [-0.009, 0.091]",0.211
+Personalised Z,"next-day mood, >= 2 distinct values",16,"0.032 [-0.018, 0.079]",0.252

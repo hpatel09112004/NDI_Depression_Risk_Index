@@ -1,0 +1,3 @@
+Supplementary: the primary path re-run without p12 (cohort and donor pools), n = 15 (self-derived), 15 (raw-feature). Files: supplementary_without_p12_*.
+mood: p12 eligible; also reported without p12 (n = 13).
+stress: p12 eligible; also reported without p12 (n = 13).

@@ -1,0 +1,162 @@
+{
+ "C1-C4 checks": [
+  {
+   "seconds": 5232.7,
+   "host": "a27bf493800d",
+   "finished": "2026-12-18T17:19:15+00:00"
+  },
+  {
+   "seconds": 1910.9,
+   "host": "a27bf493800d",
+   "finished": "2026-12-18T19:16:40+00:00"
+  }
+ ],
+ "R1 main tables": [
+  {
+   "seconds": 7288.2,
+   "host": "a27bf493800d",
+   "finished": "2026-12-18T21:25:29+00:00"
+  },
+  {
+   "seconds": 40.9,
+   "host": "40faa0c309a2",
+   "finished": "2026-12-19T07:23:28+00:00"
+  },
+  {
+   "seconds": 39.6,
+   "host": "6e4d6df074cf",
+   "finished": "2026-12-19T15:30:10+00:00"
+  }
+ ],
+ "R1 anomaly, learnability, target-swap shift": [
+  {
+   "seconds": 40.1,
+   "host": "a27bf493800d",
+   "finished": "2026-12-18T21:26:10+00:00"
+  }
+ ],
+ "R1 without p12": [
+  {
+   "seconds": 5528.6,
+   "host": "a27bf493800d",
+   "finished": "2026-12-18T22:58:19+00:00"
+  },
+  {
+   "seconds": 57.1,
+   "host": "40faa0c309a2",
+   "finished": "2026-12-19T07:25:05+00:00"
+  },
+  {
+   "seconds": 53.2,
+   "host": "6e4d6df074cf",
+   "finished": "2026-12-19T15:35:17+00:00"
+  }
+ ],
+ "R2 leaks": [
+  {
+   "seconds": 5523.3,
+   "host": "40faa0c309a2",
+   "finished": "2026-12-19T08:57:09+00:00"
+  }
+ ],
+ "R3 gap to persistence": [
+  {
+   "seconds": 42.9,
+   "host": "40faa0c309a2",
+   "finished": "2026-12-19T08:57:52+00:00"
+  },
+  {
+   "seconds": 48.4,
+   "host": "6e4d6df074cf",
+   "finished": "2026-12-19T15:36:08+00:00"
+  }
+ ],
+ "R4 nested test": [
+  {
+   "seconds": 12.8,
+   "host": "40faa0c309a2",
+   "finished": "2026-12-19T08:58:05+00:00"
+  },
+  {
+   "seconds": 10.8,
+   "host": "6e4d6df074cf",
+   "finished": "2026-12-19T15:36:19+00:00"
+  }
+ ],
+ "R5 Conv3": [
+  {
+   "seconds": 16.9,
+   "host": "40faa0c309a2",
+   "finished": "2026-12-19T08:58:23+00:00"
+  },
+  {
+   "seconds": 18.7,
+   "host": "6e4d6df074cf",
+   "finished": "2026-12-19T15:36:39+00:00"
+  }
+ ],
+ "R6 (a) sign-reversed F": [
+  {
+   "seconds": 6334.1,
+   "host": "40faa0c309a2",
+   "finished": "2026-12-19T10:44:05+00:00"
+  },
+  {
+   "seconds": 42.8,
+   "host": "6e4d6df074cf",
+   "finished": "2026-12-19T15:37:42+00:00"
+  }
+ ],
+ "R6 (b) flat-line rule: >= 3 features flat": [
+  {
+   "seconds": 6464.7,
+   "host": "40faa0c309a2",
+   "finished": "2026-12-19T12:31:50+00:00"
+  },
+  {
+   "seconds": 41.5,
+   "host": "6e4d6df074cf",
+   "finished": "2026-12-19T15:38:24+00:00"
+  }
+ ],
+ "R6 (d) c = 2": [
+  {
+   "seconds": 6492.0,
+   "host": "40faa0c309a2",
+   "finished": "2026-12-19T14:20:03+00:00"
+  },
+  {
+   "seconds": 42.5,
+   "host": "6e4d6df074cf",
+   "finished": "2026-12-19T15:39:07+00:00"
+  }
+ ],
+ "R6 (d) c = 3": [
+  {
+   "seconds": 4402.5,
+   "host": "6e4d6df074cf",
+   "finished": "2026-12-19T16:52:30+00:00"
+  }
+ ],
+ "R6 (b) flat-line descriptives and (c) eligibility": [
+  {
+   "seconds": 20.2,
+   "host": "6e4d6df074cf",
+   "finished": "2026-12-19T16:52:51+00:00"
+  }
+ ],
+ "R7 Task 4": [
+  {
+   "seconds": 19.8,
+   "host": "6e4d6df074cf",
+   "finished": "2026-12-19T16:53:12+00:00"
+  }
+ ],
+ "release check": [
+  {
+   "seconds": 6.5,
+   "host": "6e4d6df074cf",
+   "finished": "2026-12-19T16:53:21+00:00"
+  }
+ ]
+}

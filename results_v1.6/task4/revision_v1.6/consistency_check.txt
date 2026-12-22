@@ -1,0 +1,23 @@
+PASS  (a) task4_per_cell.csv equals the original
+PASS  (a) task4_per_cell_secondary_anomaly.csv equals the original
+PASS  (a) task4_per_replicate.csv equals the original
+PASS  (a) task4_mde.json equals the original (bootstrap CI included)
+PASS  (a) task4_mde_secondary_anomaly.json equals the original (bootstrap CI included)
+PASS  (a) hand-in check passes
+PASS  (b) C0: mean delta rho 0.003, significant in 3% either way
+PASS  (b) C1b1: achieved oracle rho 0.200, mean delta rho 0.038, V3 significant 23% at P<.05
+PASS  (b) C1b2: achieved oracle rho 0.397, mean delta rho 0.110, V3 significant 69% at P<.05
+PASS  (b) C1b3: achieved oracle rho 0.562, mean delta rho 0.180, V3 significant 92% at P<.05
+PASS  (b) C1b4: achieved oracle rho 0.707, mean delta rho 0.246, V3 significant 97% at P<.05
+PASS  (b) C2b1: achieved oracle rho 0.136, mean delta rho -0.037, raw-RF significant 15% at P<.05
+PASS  (b) C2b2: achieved oracle rho 0.289, mean delta rho -0.139, raw-RF significant 94% at P<.05
+PASS  (b) C2b3: achieved oracle rho 0.437, mean delta rho -0.258, raw-RF significant 100% at P<.05
+PASS  (b) V3 significant in 0 of 300 C2 replicates
+PASS  (b) MDE 0.145 (0.131-0.158) at P<.05 and 0.186 (0.173-0.200) at P<.0125
+PASS  (b) secondary (anomaly) MDE 0.162 at P<.05 and 0.239 at P<.0125
+PASS  (b) C1b4 triggered by C1b3 power at P<.0125 = 0.78
+PASS  (b) both real upper bounds (0.132, 0.076) lie below both MDEs
+PASS  (c) deviation note: 'to be confirmed' is gone
+PASS  (c) deviation note: Google Colab, 16 sessions, 2 cores each
+PASS  (c) deviation note: achieved oracle levels and the one-feature note are in
+ALL CHECKS PASSED

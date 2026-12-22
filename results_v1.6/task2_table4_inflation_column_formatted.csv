@@ -1,0 +1,7 @@
+Leak,Standalone inflation of mean rho [95% CI],Definition
+L0,"0.239 [0.180, 0.316]",embargo off (g=0) and no purge; literature-known reference leak
+L1,"-0.012 [-0.041, 0.004]","whole-series normalisation: T/I/F, V-signed and imputation from the full series (v1 feature path)"
+L2,"0.036 [-0.077, 0.170]","self-predictive proxy: target index at the most recent day, no model"
+L3,"0.000 [n/a, n/a]","in-sample weight selection: no pathway into RF-on-[T,I,F] (lambda never enters features) -- inert"
+L4,"0.044 [0.016, 0.075]","target index built with tuned lambda* instead of fixed (0.2,0.3,0.5)"
+L5,"-0.023 [-0.123, 0.105]",whole-series donor volatility norm (v1.4): donor days after the test date enter F

@@ -1,0 +1,16 @@
+target,arm,participants,participants_changed,max_abs_change,expected
+raw,V-signed,16,0,0.0,identical
+raw,V3,16,16,0.32633609123434715,may move
+raw,Raw-feature RF,16,0,0.0,identical
+raw,Personalised Z,16,0,0.0,identical
+raw,Persistence,16,0,0.0,identical
+mood,V-signed,16,0,0.0,identical
+mood,V3,16,16,0.3142173061938589,may move
+mood,Raw-feature RF,16,0,0.0,identical
+mood,Personalised Z,16,0,0.0,identical
+mood,Persistence,14,0,0.0,identical
+stress,V-signed,16,0,0.0,identical
+stress,V3,16,16,0.22571060639845586,may move
+stress,Raw-feature RF,16,0,0.0,identical
+stress,Personalised Z,16,0,0.0,identical
+stress,Persistence,14,0,0.0,identical

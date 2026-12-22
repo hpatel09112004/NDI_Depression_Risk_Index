@@ -1,0 +1,33 @@
+norm,pid,rows_up_to_t_star,F_unchanged,target_F_unchanged,max_change
+calendar,p01,76,True,True,0.0
+calendar,p02,76,True,True,0.0
+calendar,p03,76,True,True,0.0
+calendar,p04,76,True,True,0.0
+calendar,p05,76,True,True,0.0
+calendar,p06,76,True,True,0.0
+calendar,p07,72,True,True,0.0
+calendar,p08,67,True,True,0.0
+calendar,p09,76,True,True,0.0
+calendar,p10,72,True,True,0.0
+calendar,p11,76,True,True,0.0
+calendar,p12,76,True,True,0.0
+calendar,p13,76,True,True,0.0
+calendar,p14,64,True,True,0.0
+calendar,p15,69,True,True,0.0
+calendar,p16,76,True,True,0.0
+whole-series (v1.4),p01,76,False,False,0.2715826411915495
+whole-series (v1.4),p02,76,False,False,0.779492282347727
+whole-series (v1.4),p03,76,False,False,0.7036625127305557
+whole-series (v1.4),p04,76,False,False,0.4990155500393958
+whole-series (v1.4),p05,76,False,False,0.634384640255632
+whole-series (v1.4),p06,76,False,False,0.8028179058325393
+whole-series (v1.4),p07,72,False,False,0.7496134562311044
+whole-series (v1.4),p08,67,False,False,0.8763518847286619
+whole-series (v1.4),p09,76,False,False,0.5722152219708505
+whole-series (v1.4),p10,72,False,False,0.7048541171723938
+whole-series (v1.4),p11,76,False,False,0.6912971084636376
+whole-series (v1.4),p12,76,False,False,0.11557711015305083
+whole-series (v1.4),p13,76,False,False,0.7922403892059322
+whole-series (v1.4),p14,64,False,False,0.7517723797843932
+whole-series (v1.4),p15,69,False,False,0.6919525465484586
+whole-series (v1.4),p16,76,False,False,0.23695140318104502

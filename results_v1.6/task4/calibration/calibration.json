@@ -1,0 +1,75 @@
+{
+  "replicate_key": 999999,
+  "participants": 16,
+  "lengths": [
+    152,
+    152,
+    152,
+    152,
+    152,
+    152,
+    148,
+    143,
+    152,
+    148,
+    152,
+    152,
+    152,
+    141,
+    146,
+    152
+  ],
+  "scored_days": 2126,
+  "oracle_definition": "mean over participants of Spearman(S_s, Y_{s+1}) on the scored test days",
+  "betas": {
+    "C1b1": {
+      "condition": "C1",
+      "level": 1,
+      "target_oracle_rho": 0.15,
+      "beta": 1.33012,
+      "oracle_rho_at_beta": 0.15001
+    },
+    "C1b2": {
+      "condition": "C1",
+      "level": 2,
+      "target_oracle_rho": 0.3,
+      "beta": 3.10354,
+      "oracle_rho_at_beta": 0.299984
+    },
+    "C1b3": {
+      "condition": "C1",
+      "level": 3,
+      "target_oracle_rho": 0.45,
+      "beta": 5.53558,
+      "oracle_rho_at_beta": 0.45
+    },
+    "C1b4": {
+      "condition": "C1",
+      "level": 4,
+      "target_oracle_rho": 0.6,
+      "beta": 9.50046,
+      "oracle_rho_at_beta": 0.600016
+    },
+    "C2b1": {
+      "condition": "C2",
+      "level": 1,
+      "target_oracle_rho": 0.15,
+      "beta": 0.201922,
+      "oracle_rho_at_beta": 0.150001
+    },
+    "C2b2": {
+      "condition": "C2",
+      "level": 2,
+      "target_oracle_rho": 0.3,
+      "beta": 0.456643,
+      "oracle_rho_at_beta": 0.30001
+    },
+    "C2b3": {
+      "condition": "C2",
+      "level": 3,
+      "target_oracle_rho": 0.45,
+      "beta": 0.762586,
+      "oracle_rho_at_beta": 0.44996
+    }
+  }
+}

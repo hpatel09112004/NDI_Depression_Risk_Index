@@ -1,0 +1,5 @@
+Arm,Target,n,Mean rho [95% CI],P vs 0
+V-signed,"next-day stress, >= 2 distinct values",16,"0.072 [0.025, 0.122]",0.025
+V3,"next-day stress, >= 2 distinct values",16,"0.063 [0.004, 0.119]",0.058
+Raw-feature RF,"next-day stress, >= 2 distinct values",16,"0.007 [-0.047, 0.060]",0.900
+Personalised Z,"next-day stress, >= 2 distinct values",16,"-0.008 [-0.072, 0.052]",0.940

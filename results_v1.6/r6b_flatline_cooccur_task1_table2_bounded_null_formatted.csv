@@ -1,0 +1,11 @@
+Comparison,Target,Mean delta rho [95% CI],HL median [95% CI],Wins/n,P,q (BH),"TOST (+/-0.10), 90% CI",Advantage >= 0.10 rejected,Artifact excluded
+V3 vs raw-RF,self-derived,"0.252 [0.147, 0.370]","0.243 [0.144, 0.383]",14/16,0.001,0.001,n/a,n/a,n/a
+V3 vs pers-Z,self-derived,"0.285 [0.170, 0.401]","0.299 [0.152, 0.426]",15/16,0.001,0.001,n/a,n/a,n/a
+V-signed vs raw-RF,self-derived,"0.123 [0.004, 0.252]","0.126 [-0.008, 0.253]",11/16,0.105,0.105,n/a,n/a,n/a
+V-signed vs pers-Z,self-derived,"0.157 [0.050, 0.268]","0.180 [0.037, 0.249]",12/16,0.018,0.024,n/a,n/a,n/a
+V3 vs V-signed,self-derived,"0.128 [0.014, 0.249]","0.117 [-0.007, 0.261]",11/16,0.105,n/a,n/a,n/a,n/a
+V3 vs raw-RF,raw-feature,"0.068 [0.003, 0.115]","0.091 [0.018, 0.132]",12/16,0.051,0.101,"inconclusive [0.014, 0.108]",no,yes
+V3 vs pers-Z,raw-feature,"0.135 [0.056, 0.209]","0.146 [0.058, 0.227]",12/16,0.005,0.021,"inconclusive [0.069, 0.198]",no,yes
+V-signed vs raw-RF,raw-feature,"0.028 [-0.076, 0.142]","0.022 [-0.087, 0.166]",6/16,0.900,0.900,"inconclusive [-0.060, 0.123]",no,no
+V-signed vs pers-Z,raw-feature,"0.094 [-0.021, 0.219]","0.100 [-0.057, 0.221]",8/16,0.274,0.366,"inconclusive [-0.002, 0.199]",no,no
+V3 vs V-signed,raw-feature,"0.040 [-0.040, 0.122]","0.037 [-0.053, 0.132]",9/16,0.375,n/a,"inconclusive [-0.028, 0.109]",no,n/a

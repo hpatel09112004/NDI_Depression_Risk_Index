@@ -1,0 +1,11 @@
+TASK 4 DEVIATIONS FROM THE ORIGINAL SPECIFICATION (revision analyses memo, Task 4), all fixed before any replicate (Task 3 review and Task 4 execution memo, Section 3)
+1. Arms: V3 and raw-RF only (was 4): the power curve is for that comparison.
+2. Participants: 16 per cohort with the actual v1.4 lengths {'p01': 152, 'p02': 152, 'p03': 152, 'p04': 152, 'p05': 152, 'p06': 152, 'p07': 148, 'p08': 143, 'p09': 152, 'p10': 148, 'p11': 152, 'p12': 152, 'p13': 152, 'p14': 141, 'p15': 146, 'p16': 152} (was 15 with resampled lengths).
+3. Signal levels: 3 per condition at oracle rho 0.15, 0.30, 0.45 (was 4), plus the pre-specified C1 extension at 0.60 (triggered).
+4. Replicates: 100 per cell (target was 200, minimum 100); machine: Google Colab, 16 sessions with 2 logical cores each (one host id per session); pilot on Google Colab; replicate files written on: 172db343a35b, 1ef63efda72c, 1ff0e32da453, 21b4a679765b, 22a4fd568b3e, 24b8c1cd07d4, 44c8155d084d, 61cc61062117, 677dd5736ac3, a6cdd64a73fc, ae76bd826ee2, b4746b5867ec, b78244a79001, e6ff7a6d99da, f16f0e678514, f75e5581d286.
+5. Outcome alignment: next-day, through Task 3's next_day code (target support {s+1}); the purge removed no training row in any replicate.
+6. Decision rule: one comparison, so BH is moot; power reported at P < .05 and P < .0125.
+7. Interpretations fixed in the config: v_t = the expanding volatility F reads (memo: 'causal rolling volatility'); z over the cohort's participant-days; undefined signal days = 0; eps ~ N(0, 1); oracle rho = mean per-participant Spearman on the scored days; direction = larger signed-rank sum; extension trigger evaluated at P < .0125.
+8. Fold generator: get_folds replaced by an equivalent generator (no forest fitted per fold); fold check and fidelity check passed.
+9. Secondary metric added before the tag (Stage 0 review memo, Section 3): anomaly rho = Spearman(f - a, y - a), a = the fold's training mean of the target; power and MDE reported for it from the same predictions. Specified after Stage 0, before any replicate.
+Carried from the Task 3 review: on 6 dates two sleep scores exist (naps); CELL 5 keeps the later score.

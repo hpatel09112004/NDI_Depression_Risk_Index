@@ -1,0 +1,21 @@
+Target,Arm,n,Mean rho_anom [95% CI],P vs 0,Primary mean rho (archived)
+self-derived (v1.6),V-signed,16,"0.408 [0.308, 0.521]",0.000,0.362
+self-derived (v1.6),V3,16,"0.546 [0.448, 0.631]",0.000,0.499
+self-derived (v1.6),Raw-feature RF,16,"0.247 [0.151, 0.342]",0.000,0.247
+self-derived (v1.6),Personalised Z,16,"0.189 [0.087, 0.295]",0.005,0.217
+self-derived (v1.6),Persistence (no model),16,"0.547 [0.437, 0.634]",0.000,n/a
+raw-feature (v1.6),V-signed,16,"0.101 [-0.033, 0.207]",0.159,0.088
+raw-feature (v1.6),V3,16,"0.144 [0.052, 0.244]",0.021,0.127
+raw-feature (v1.6),Raw-feature RF,16,"0.080 [0.009, 0.147]",0.058,0.060
+raw-feature (v1.6),Personalised Z,16,"0.062 [0.005, 0.131]",0.159,-0.007
+raw-feature (v1.6),Persistence (no model),16,"0.281 [0.224, 0.335]",0.000,n/a
+next-day mood,V-signed,14,"-0.008 [-0.069, 0.072]",0.670,0.055
+next-day mood,V3,14,"0.033 [-0.078, 0.134]",0.670,-0.001
+next-day mood,Raw-feature RF,14,"0.016 [-0.046, 0.091]",0.808,0.048
+next-day mood,Personalised Z,14,"0.003 [-0.057, 0.078]",1.000,0.043
+next-day mood,Persistence (no model),14,"0.507 [0.369, 0.639]",0.000,n/a
+next-day stress,V-signed,14,"0.023 [-0.049, 0.109]",0.761,0.076
+next-day stress,V3,14,"0.044 [-0.034, 0.121]",0.268,0.084
+next-day stress,Raw-feature RF,14,"-0.025 [-0.082, 0.059]",0.358,0.011
+next-day stress,Personalised Z,14,"-0.020 [-0.111, 0.064]",1.000,0.014
+next-day stress,Persistence (no model),14,"0.473 [0.348, 0.604]",0.000,n/a

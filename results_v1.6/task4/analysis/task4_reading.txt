@@ -1,0 +1,16 @@
+TASK 4 READING, primary metric rho (rules fixed in config_task4.json before any replicate)
+C0 false-positive rate (two-sided): P<.05 0.030 [Wilson 0.010, 0.085] -> at or below 0.05; P<.0125 0.010 [0.002, 0.054]; in V3's favour at P<.05 0.010, in raw-RF's favour 0.020
+C1 MDE at P < .05 (optimistic): MDE delta rho = 0.145 [bootstrap 95% CI 0.131, 0.158]. raw-feature target, V3 vs raw-RF: upper 95% bound 0.132 is below the MDE (0.145); next-day mood, V3 vs raw-RF: upper 95% bound 0.076 is below the MDE (0.145).
+C1 MDE at P < .0125 (conservative): MDE delta rho = 0.186 [bootstrap 95% CI 0.173, 0.200]. raw-feature target, V3 vs raw-RF: upper 95% bound 0.132 is below the MDE (0.186); next-day mood, V3 vs raw-RF: upper 95% bound 0.076 is below the MDE (0.186).
+C2b1: mean delta rho -0.037; raw-RF significant 0.15 (P<.05); V3 win rate 0.000 at P<.05 -> the protocol does NOT favour the index
+C2b2: mean delta rho -0.139; raw-RF significant 0.94 (P<.05); V3 win rate 0.000 at P<.05 -> the protocol does NOT favour the index
+C2b3: mean delta rho -0.258; raw-RF significant 1.00 (P<.05); V3 win rate 0.000 at P<.05 -> the protocol does NOT favour the index
+Extension (C1b4, oracle rho 0.60): triggered (C1b3 power at P < 0.0125 = 0.780 (< 0.80)); decided on the primary metric
+
+SECONDARY METRIC, anomaly rho (pre-specified before the tag; Stage 0 review memo, Section 3)
+C0 false-positive rate (two-sided): P<.05 0.030 [Wilson 0.010, 0.085] -> at or below 0.05; P<.0125 0.010 [0.002, 0.054]; in V3's favour at P<.05 0.000, in raw-RF's favour 0.030
+C1 MDE at P < .05 (optimistic): MDE delta rho = 0.162 [bootstrap 95% CI 0.145, 0.177]. To be set against the anomaly-rho upper bounds of the post hoc sensitivity analysis.
+C1 MDE at P < .0125 (conservative): MDE delta rho = 0.239 [bootstrap 95% CI 0.221, 0.257]. To be set against the anomaly-rho upper bounds of the post hoc sensitivity analysis.
+C2b1: mean delta rho -0.041; raw-RF significant 0.21 (P<.05); V3 win rate 0.000 at P<.05 -> the protocol does NOT favour the index
+C2b2: mean delta rho -0.146; raw-RF significant 0.95 (P<.05); V3 win rate 0.000 at P<.05 -> the protocol does NOT favour the index
+C2b3: mean delta rho -0.267; raw-RF significant 1.00 (P<.05); V3 win rate 0.000 at P<.05 -> the protocol does NOT favour the index

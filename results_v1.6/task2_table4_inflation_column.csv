@@ -1,0 +1,7 @@
+leak,standalone_inflation,note,ci95_lo,ci95_hi
+L0,0.23914514940771092,embargo off (g=0) and no purge; literature-known reference leak,0.180147178347766,0.3156599129739572
+L1,-0.012362612798073547,"whole-series normalisation: T/I/F, V-signed and imputation from the full series (v1 feature path)",-0.04114668074918939,0.003938446439291094
+L2,0.03600531237143578,"self-predictive proxy: target index at the most recent day, no model",-0.07721233922507502,0.16953034697657712
+L3,0.0,"in-sample weight selection: no pathway into RF-on-[T,I,F] (lambda never enters features) -- inert",,
+L4,0.04386648108032787,"target index built with tuned lambda* instead of fixed (0.2,0.3,0.5)",0.01629081864224912,0.07495532112956127
+L5,-0.02264539419915157,whole-series donor volatility norm (v1.4): donor days after the test date enter F,-0.12272492972836084,0.10528394504234896

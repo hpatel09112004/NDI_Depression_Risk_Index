@@ -1,0 +1,36 @@
+{
+ "name": "r6d_c2_self",
+ "settings": {
+  "norm": "calendar",
+  "c": 2.0,
+  "f_direction": "blunted",
+  "flat_rule": "standard"
+ },
+ "tag_commit": "927a54a6d716b781f7dbf9c3addfe4e2a380c5ea",
+ "participants": [
+  "p01",
+  "p02",
+  "p03",
+  "p04",
+  "p05",
+  "p06",
+  "p07",
+  "p08",
+  "p09",
+  "p10",
+  "p11",
+  "p12",
+  "p13",
+  "p14",
+  "p15",
+  "p16"
+ ],
+ "target": "self",
+ "arms": [
+  "vsigned",
+  "v3",
+  "rawrf",
+  "persz"
+ ],
+ "seconds": 1785.3
+}

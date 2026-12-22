@@ -1,0 +1,13 @@
+Arm,Target,n,Mean rho [95% CI],P vs 0
+Conv3,self-derived,16,"0.190 [0.054, 0.317]",0.025
+V3,self-derived,16,"0.499 [0.382, 0.615]",0.000
+Raw-feature RF,self-derived,16,"0.247 [0.108, 0.374]",0.003
+Conv3,raw-feature,16,"0.042 [-0.085, 0.162]",0.632
+V3,raw-feature,16,"0.127 [0.024, 0.253]",0.051
+Raw-feature RF,raw-feature,16,"0.060 [-0.033, 0.187]",0.404
+Conv3,next-day mood,14,"-0.002 [-0.070, 0.056]",0.855
+V3,next-day mood,14,"-0.001 [-0.079, 0.079]",1.000
+Raw-feature RF,next-day mood,14,"0.048 [-0.009, 0.101]",0.153
+Conv3,next-day stress,14,"0.071 [0.011, 0.127]",0.042
+V3,next-day stress,14,"0.084 [0.026, 0.137]",0.017
+Raw-feature RF,next-day stress,14,"0.011 [-0.045, 0.070]",0.808

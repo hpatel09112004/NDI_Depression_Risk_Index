@@ -1,0 +1,17 @@
+Arm,Target,n,Mean rho [95% CI],P vs 0
+V-signed,self-derived,16,"0.367 [0.244, 0.505]",0.000
+V3,self-derived,16,"0.495 [0.374, 0.613]",0.000
+Raw-feature RF,self-derived,16,"0.244 [0.105, 0.374]",0.004
+Personalised Z,self-derived,16,"0.210 [0.071, 0.348]",0.013
+V-signed,raw-feature,16,"0.088 [-0.047, 0.202]",0.252
+V3,raw-feature,16,"0.128 [0.025, 0.257]",0.051
+Raw-feature RF,raw-feature,16,"0.060 [-0.033, 0.187]",0.404
+Personalised Z,raw-feature,16,"-0.007 [-0.083, 0.138]",0.464
+V-signed,next-day mood,14,"0.055 [0.016, 0.100]",0.042
+V3,next-day mood,14,"0.007 [-0.072, 0.083]",0.903
+Raw-feature RF,next-day mood,14,"0.048 [-0.009, 0.101]",0.153
+Personalised Z,next-day mood,14,"0.043 [-0.011, 0.092]",0.153
+V-signed,next-day stress,14,"0.076 [0.023, 0.132]",0.035
+V3,next-day stress,14,"0.077 [0.019, 0.134]",0.035
+Raw-feature RF,next-day stress,14,"0.011 [-0.045, 0.070]",0.808
+Personalised Z,next-day stress,14,"0.014 [-0.057, 0.072]",0.583

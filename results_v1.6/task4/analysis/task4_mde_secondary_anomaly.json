@@ -1,0 +1,102 @@
+{
+  "p05": {
+    "metric": "secondary anomaly rho",
+    "threshold": 0.05,
+    "points": [
+      {
+        "cell": "C0",
+        "mean_delta_rho": -0.000432047924192553,
+        "significant_v3": 0,
+        "replicates": 100
+      },
+      {
+        "cell": "C1b1",
+        "mean_delta_rho": 0.04687912913534353,
+        "significant_v3": 27,
+        "replicates": 100
+      },
+      {
+        "cell": "C1b2",
+        "mean_delta_rho": 0.15228812253091686,
+        "significant_v3": 79,
+        "replicates": 100
+      },
+      {
+        "cell": "C1b3",
+        "mean_delta_rho": 0.25020090558991603,
+        "significant_v3": 96,
+        "replicates": 100
+      },
+      {
+        "cell": "C1b4",
+        "mean_delta_rho": 0.3326170232028838,
+        "significant_v3": 100,
+        "replicates": 100
+      }
+    ],
+    "probit_a": -1.547466486128278,
+    "probit_b": 14.739453641945087,
+    "mde_delta_rho": 0.16208794285986283,
+    "statement": null,
+    "power_at_highest_C1_level": 1.0,
+    "highest_C1_level": "C1b4",
+    "highest_C1_mean_delta_rho": 0.3326170232028838,
+    "bootstrap_ci95": [
+      0.14485456916169118,
+      0.17727549492623096
+    ],
+    "bootstrap_resamples": 2000,
+    "bootstrap_undefined": 0,
+    "compare_with": "the anomaly-rho upper bounds of the post hoc sensitivity analysis (results_sensitivity_anomaly)"
+  },
+  "p0125": {
+    "metric": "secondary anomaly rho",
+    "threshold": 0.0125,
+    "points": [
+      {
+        "cell": "C0",
+        "mean_delta_rho": -0.000432047924192553,
+        "significant_v3": 0,
+        "replicates": 100
+      },
+      {
+        "cell": "C1b1",
+        "mean_delta_rho": 0.04687912913534353,
+        "significant_v3": 12,
+        "replicates": 100
+      },
+      {
+        "cell": "C1b2",
+        "mean_delta_rho": 0.15228812253091686,
+        "significant_v3": 63,
+        "replicates": 100
+      },
+      {
+        "cell": "C1b3",
+        "mean_delta_rho": 0.25020090558991603,
+        "significant_v3": 86,
+        "replicates": 100
+      },
+      {
+        "cell": "C1b4",
+        "mean_delta_rho": 0.3326170232028838,
+        "significant_v3": 90,
+        "replicates": 100
+      }
+    ],
+    "probit_a": -1.58830316525458,
+    "probit_b": 10.161451325460822,
+    "mde_delta_rho": 0.23913162805189123,
+    "statement": null,
+    "power_at_highest_C1_level": 0.9,
+    "highest_C1_level": "C1b4",
+    "highest_C1_mean_delta_rho": 0.3326170232028838,
+    "bootstrap_ci95": [
+      0.22062234565097355,
+      0.25668203263831707
+    ],
+    "bootstrap_resamples": 2000,
+    "bootstrap_undefined": 0,
+    "compare_with": "the anomaly-rho upper bounds of the post hoc sensitivity analysis (results_sensitivity_anomaly)"
+  }
+}

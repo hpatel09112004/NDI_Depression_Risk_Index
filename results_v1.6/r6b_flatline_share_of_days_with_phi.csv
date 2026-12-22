@@ -1,0 +1,3 @@
+rule,participant_days,days_phi_gt0,share
+standard (any flat-line),2398,313,0.1305254378648874
+co-occurrence (>= 3 features flat),2398,169,0.07047539616346955

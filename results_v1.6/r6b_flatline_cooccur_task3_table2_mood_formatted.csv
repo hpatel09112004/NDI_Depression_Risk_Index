@@ -1,0 +1,6 @@
+Comparison,Target,Mean delta rho [95% CI],HL median [95% CI],Wins/n,P,q (BH),"TOST (+/-0.10), 90% CI",Advantage >= 0.10 rejected,Artifact excluded
+V3 vs raw-RF,next-day mood,"-0.041 [-0.130, 0.042]","-0.042 [-0.148, 0.052]",6/14,0.502,1.000,"inconclusive [-0.116, 0.029]",yes,yes
+V3 vs pers-Z,next-day mood,"-0.036 [-0.134, 0.044]","-0.034 [-0.131, 0.060]",5/14,0.542,1.000,"inconclusive [-0.117, 0.032]",yes,yes
+V-signed vs raw-RF,next-day mood,"0.007 [-0.033, 0.052]","0.001 [-0.037, 0.053]",6/14,1.000,1.000,"equivalent [-0.026, 0.044]",yes,yes
+V-signed vs pers-Z,next-day mood,"0.012 [-0.037, 0.069]","0.005 [-0.049, 0.063]",7/14,0.903,1.000,"equivalent [-0.029, 0.059]",yes,yes
+V3 vs V-signed,next-day mood,"-0.048 [-0.124, 0.021]","-0.054 [-0.137, 0.035]",6/14,0.358,n/a,"inconclusive [-0.111, 0.011]",yes,n/a

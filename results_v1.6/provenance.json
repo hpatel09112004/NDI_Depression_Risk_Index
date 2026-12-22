@@ -1,0 +1,69 @@
+{
+  "version": "v1.6",
+  "run_started": "2026-12-19T15:26:37+00:00",
+  "working_directory": "/content/NDI_Depression_Risk_Index",
+  "head_commit": "927a54a6d716b781f7dbf9c3addfe4e2a380c5ea",
+  "tag": "v1.6",
+  "tag_commit": "927a54a6d716b781f7dbf9c3addfe4e2a380c5ea",
+  "tag_commit_time": "2026-12-18T21:11:40+05:30",
+  "config_matches_tagged_config": true,
+  "tag_time_precedes_run_start": true,
+  "pmdata_participants_loaded": [
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16"
+  ],
+  "f_scale": 1.0,
+  "package_versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1"
+  },
+  "host": "6e4d6df074cf",
+  "ndi_v1_6_sha256": "6614d6995312f92f43e60d88b072e2dc47ac4aed4ca65e5cdfa742716efc1c78",
+  "ndi_pipeline_sha256": "95dd2714a1e6203cb42ef6c8ced80a5a4885ee7c341ba4cbaa5d265bbc0194b9",
+  "archive_hashes_before": {
+    "results_v1.4": "b479c94b5e79fe24a59d1298e829360ce50897dd7a32cdd8e99c7a146bcb3c52",
+    "results_v1.4_task3": "d1288110bd49a1597dd03ff8b66d8633b96cd90051e2d706961c79325ec2264b",
+    "results_sensitivity_anomaly": "7177d75f883fab0c2901aed691e01f29ec24966baa634b6ca6147716dd29f32a",
+    "results_task4_stage0": "f5e7b2b2cf5c69cd69aeb610055f67f5425d883db66d7778939c4d8d621dceec",
+    "results_task4": "bdc48678bde4ba17927de478e10802056392d7f2e74e3edca4954aed39eda04b"
+  },
+  "runs": [
+    {
+      "run_started": "2026-12-18T15:52:02+00:00",
+      "host": "a27bf493800d",
+      "head_commit": "927a54a6d716b781f7dbf9c3addfe4e2a380c5ea"
+    },
+    {
+      "run_started": "2026-12-18T18:44:48+00:00",
+      "host": "a27bf493800d",
+      "head_commit": "927a54a6d716b781f7dbf9c3addfe4e2a380c5ea"
+    },
+    {
+      "run_started": "2026-12-19T07:10:07+00:00",
+      "host": "40faa0c309a2",
+      "head_commit": "927a54a6d716b781f7dbf9c3addfe4e2a380c5ea"
+    },
+    {
+      "run_started": "2026-12-19T15:26:37+00:00",
+      "host": "6e4d6df074cf",
+      "head_commit": "927a54a6d716b781f7dbf9c3addfe4e2a380c5ea"
+    }
+  ]
+}

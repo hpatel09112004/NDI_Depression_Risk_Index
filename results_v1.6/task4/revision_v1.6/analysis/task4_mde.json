@@ -1,0 +1,108 @@
+{
+  "p05": {
+    "metric": "primary rho",
+    "threshold": 0.05,
+    "points": [
+      {
+        "cell": "C0",
+        "mean_delta_rho": 0.0026531319007205827,
+        "significant_v3": 1,
+        "replicates": 100
+      },
+      {
+        "cell": "C1b1",
+        "mean_delta_rho": 0.03824292172470181,
+        "significant_v3": 23,
+        "replicates": 100
+      },
+      {
+        "cell": "C1b2",
+        "mean_delta_rho": 0.11003402197704823,
+        "significant_v3": 69,
+        "replicates": 100
+      },
+      {
+        "cell": "C1b3",
+        "mean_delta_rho": 0.17964198051665103,
+        "significant_v3": 92,
+        "replicates": 100
+      },
+      {
+        "cell": "C1b4",
+        "mean_delta_rho": 0.24563104775398578,
+        "significant_v3": 97,
+        "replicates": 100
+      }
+    ],
+    "probit_a": -1.4935484152754182,
+    "probit_b": 16.14829197518181,
+    "mde_delta_rho": 0.1446078416489643,
+    "statement": null,
+    "power_at_highest_C1_level": 0.97,
+    "highest_C1_level": "C1b4",
+    "highest_C1_mean_delta_rho": 0.24563104775398578,
+    "bootstrap_ci95": [
+      0.13098787690377822,
+      0.15799729384933878
+    ],
+    "bootstrap_resamples": 2000,
+    "bootstrap_undefined": 0,
+    "compare_with": {
+      "raw-feature target, V3 vs raw-RF": 0.132,
+      "next-day mood, V3 vs raw-RF": 0.076
+    }
+  },
+  "p0125": {
+    "metric": "primary rho",
+    "threshold": 0.0125,
+    "points": [
+      {
+        "cell": "C0",
+        "mean_delta_rho": 0.0026531319007205827,
+        "significant_v3": 0,
+        "replicates": 100
+      },
+      {
+        "cell": "C1b1",
+        "mean_delta_rho": 0.03824292172470181,
+        "significant_v3": 11,
+        "replicates": 100
+      },
+      {
+        "cell": "C1b2",
+        "mean_delta_rho": 0.11003402197704823,
+        "significant_v3": 57,
+        "replicates": 100
+      },
+      {
+        "cell": "C1b3",
+        "mean_delta_rho": 0.17964198051665103,
+        "significant_v3": 78,
+        "replicates": 100
+      },
+      {
+        "cell": "C1b4",
+        "mean_delta_rho": 0.24563104775398578,
+        "significant_v3": 90,
+        "replicates": 100
+      }
+    ],
+    "probit_a": -1.671379013966317,
+    "probit_b": 13.47772865078674,
+    "mde_delta_rho": 0.18645576807873623,
+    "statement": null,
+    "power_at_highest_C1_level": 0.9,
+    "highest_C1_level": "C1b4",
+    "highest_C1_mean_delta_rho": 0.24563104775398578,
+    "bootstrap_ci95": [
+      0.1731501571164184,
+      0.19959283057626714
+    ],
+    "bootstrap_resamples": 2000,
+    "bootstrap_undefined": 0,
+    "compare_with": {
+      "raw-feature target, V3 vs raw-RF": 0.132,
+      "next-day mood, V3 vs raw-RF": 0.076
+    }
+  }
+}

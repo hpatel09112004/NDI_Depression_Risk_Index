@@ -1,0 +1,1 @@
+EXPLORATORY: target-swap shift = (neutrosophic minus baseline on the self-derived target) minus (the same on the raw-feature target), per participant; mean, BCa 95% CI (10,000 resamples, fixed seed), one-sample Wilcoxon P, BH q across the four comparisons. v1.6: calendar donor norm.

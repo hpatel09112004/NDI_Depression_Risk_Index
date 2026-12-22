@@ -1,0 +1,15 @@
+TASK 4 HAND-IN CHECK
+   PASS  every cell complete (C1b1, C1b2, C1b3, C0, C2b1, C2b2, C2b3, C1b4: 100 replicates each)
+   PASS  extension decided from C1b3 (triggered)
+   PASS  every replicate: config and script equal the tagged ones, tag commit recorded
+   PASS  every replicate: purge removed no training row
+   PASS  every replicate: 16 complete pairs (primary and secondary metric)
+   PASS  common random numbers: same cohort and eps for each replicate across cells
+   PASS  package versions equal the config's in every replicate (1 distinct)
+   PASS  checks/fold_check.json PASS
+   PASS  checks/isolation_check.json PASS
+   PASS  checks/fidelity_check.json PASS
+   PASS  pilot (15 replicates) present
+   PASS  determinism: 17 of 17 re-computed replicates identical (re-runs on: ['8363505dc6b9', 'b78244a79001'])
+   PASS  16 of 16 analysis files present
+TASK 4 HAND-IN CHECK PASSED
